@@ -1,0 +1,11 @@
+[workspace]
+authors = ["Sriram P C <sriram.pc@gmail.com>"]
+channels = ['https://conda.modular.com/max', 'conda-forge']
+name = "aoc-2026"
+platforms = ['linux-64']
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+mojo = ">=1.2.0,<2"
