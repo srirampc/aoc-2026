@@ -88,7 +88,8 @@ def tsearch_min_instructions(barcode: String) -> Int:
 
 
 def valid_column(col_set: Set[UInt8]) -> Bool:
-    return  (len(col_set) == 1) or (len(col_set) == 2 and WC_BYTE in col_set)
+    return (len(col_set) == 1) or (len(col_set) == 2 and WC_BYTE in col_set)
+
 
 def column_set(score_mat: List[List[UInt8]], col_index: Int) -> Set[UInt8]:
     return {srow[col_index] for srow in score_mat if len(srow) > col_index}
@@ -123,6 +124,7 @@ def read_file(in_file: String) raises -> Tuple[String, List[String]]:
         var jn_string = String("").join(str_list)
         return jn_string^, str_list^
 
+
 def print_instructions(in_file: Optional[String]) raises:
     var test_barcodes = [
         "rgbrgbrgbr",
@@ -151,7 +153,7 @@ def print_instructions(in_file: Optional[String]) raises:
             # if _ix == 20:
             #    break
         print("Scores ", total_mscore, tsscore)
-        var long_score =  stack_min_instructions(String(in_data[0]))
+        var long_score = stack_min_instructions(String(in_data[0]))
         print("Long Scores ", long_score)
 
 
