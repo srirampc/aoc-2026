@@ -3,21 +3,21 @@
 // For a full list of overridable settings, and general information on folder-specific settings,
 // see the documentation: https://zed.dev/docs/configuring-zed#settings-files
 {
-  "languages": {
-    "Mojo": {
-      "formatter": {
-        "external": {
-          "command": "pixi",
-          "arguments": ["run", "mojo", "format", "-q", "-"]
+    "languages": {
+        "Mojo": {
+            "formatter": {
+                "external": {
+                    "command": "pixi",
+                    "arguments": ["run", "mojo", "format", "-q", "-"]
+                }
+            }
         }
-      }
-    }
-  },
-  "lsp": {
-      "mojo-lsp-server": {
-        "binary": {
-          "path": ".zed/mojo-lsp-wrapper.sh"
+    },
+    "lsp": {
+        "mojo-lsp-server": {
+            "binary": {
+                "path": ".zed/mojo-lsp-wrapper.sh"
+            }
         }
-      }
     }
 }

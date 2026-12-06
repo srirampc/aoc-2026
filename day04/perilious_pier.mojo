@@ -77,7 +77,7 @@ def recursive_search(
 
 
 def tsearch_min_instructions(barcode: String) -> Int:
-    "Exhaustive Search. (Incorrect answer)"
+    "Exhaustive Search - Doesn't work (Something wrong in recursion)."
     var barcode_chars: List[Tuple[Int, UInt8]] = enumerate_chars(barcode)
     if not contains_wildcard(barcode):
         return score_for(barcode)
@@ -96,11 +96,11 @@ def column_set(score_mat: List[List[UInt8]], col_index: Int) -> Set[UInt8]:
 
 
 def stack_min_instructions(barcode: String) -> Int:
+    "Try each possible substring size."
     if not contains_wildcard(barcode):
         return score_for(barcode)
     var nbar = barcode.byte_length()
     var byte_list: List[UInt8] = List(barcode.bytes())
-    var byte_itr = barcode.bytes()
     var opt_score = nbar
     for score in range(1, nbar):
         var score_matrix = [
