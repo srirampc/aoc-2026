@@ -134,9 +134,8 @@ struct UDGraph:
         g_path.append(path_start)
         var prev = path_start
         var prev_above = in_path[0]
-        var current: Optional[Int] = None
         for above in in_path[1:]:
-            current = self.get_nbr_of(above, prev, prev_above)
+            var current = self.get_nbr_of(above, prev, prev_above)
             if current:
                 var current_v = current.value()
                 g_path.append(current_v)
@@ -160,8 +159,16 @@ struct UDGraph:
     def grid_at_corner(self, corner_node: Int) raises -> Grid:
         var cor_grid: Grid = Grid()
         var spaths = self.corner_sides(self.corners[0])
-        print("Corner Side A: ", spaths[0], [self.vertex_lst[ix] for ix in spaths[0]])
-        print("Corner Side B: ", spaths[1], [self.vertex_lst[ix] for ix in spaths[1]])
+        print(
+            "Corner Side A: ",
+            spaths[0],
+            [self.vertex_lst[ix] for ix in spaths[0]],
+        )
+        print(
+            "Corner Side B: ",
+            spaths[1],
+            [self.vertex_lst[ix] for ix in spaths[1]],
+        )
         var nxt_path = spaths[0].copy()
         cor_grid.append(nxt_path.copy())
         for vside_n in spaths[1][1:]:
@@ -187,7 +194,7 @@ struct UDGraph:
         ]
         for ix in range(n):
             for jx, rx in enumerate(reversed(range(n))):
-                mirrored_grid[ix][jx] = cor_grid[ix][jx]
+                mirrored_grid[ix][jx] = cor_grid[ix][rx]
         return mirrored_grid^
 
     def get_pos_of_id(self, grid: Grid, nid: Int) raises -> Optional[Coord]:
@@ -200,7 +207,9 @@ struct UDGraph:
         return None
 
     def map_grid_coord(
-        self, grid: Grid, coords: Tuple[IdCoord, IdCoord, IdCoord],
+        self,
+        grid: Grid,
+        coords: Tuple[IdCoord, IdCoord, IdCoord],
         did: Int,
     ) raises -> Tuple[Bool, Bool, Coord, Coord]:
         var c1, c2, c3 = coords
@@ -227,21 +236,21 @@ struct UDGraph:
         var vpos = self.get_pos_of_id(grid, did).value()
         var csub = coord_sub(vpos, c1_gpos)
         #
-        #print(s1_diff, s2_diff, s3_diff, s1_sub, s2_sub, s3_sub)
-        #print(t1_diff, t2_diff, t3_diff, t1_sub, t2_sub, t3_sub, vpos, csub)
+        # print(s1_diff, s2_diff, s3_diff, s1_sub, s2_sub, s3_sub)
+        # print(t1_diff, t2_diff, t3_diff, t1_sub, t2_sub, t3_sub, vpos, csub)
         return (
-           #
-           # True if all distances match
-           s1_diff == t1_diff and s2_diff == t2_diff and s3_diff == t3_diff,
-           #
-           # True if all distances match along with the directions
-           s1_sub == t1_sub and s2_sub == t2_sub and s3_sub == t3_sub,
-           #
-           #
-           csub,
-           #
-           # position for input
-           (c1pos[0] + csub[0], c1pos[1] + csub[1])
+            #
+            # True if all distances match
+            s1_diff == t1_diff and s2_diff == t2_diff and s3_diff == t3_diff,
+            #
+            # True if all distances match along with the directions
+            s1_sub == t1_sub and s2_sub == t2_sub and s3_sub == t3_sub,
+            #
+            #
+            csub,
+            #
+            # position for input
+            (c1pos[0] + csub[0], c1pos[1] + csub[1]),
         )
 
     def print(self):
@@ -276,7 +285,7 @@ struct UDGraph:
         var r_grids: List[Grid] = []
         r_grids.append(grid.copy())
         all_grids.append(grid.copy())
-        var rot_grid : Grid = grid.copy()
+        var rot_grid: Grid = grid.copy()
         for _ix in range(3):
             rot_grid = self.rotate_grid(rot_grid)
             r_grids.append(rot_grid.copy())
@@ -285,6 +294,7 @@ struct UDGraph:
             var m_grid = self.mirror_grid(gx)
             all_grids.append(m_grid.copy())
         return all_grids^
+
 
 def read_file(in_file: String) raises -> Tuple[String, List[String]]:
     with open(in_file, "r") as file:
